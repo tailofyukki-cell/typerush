@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeRush - タイピング練習</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light">
+
+  <!-- ========== TITLE SCREEN ========== -->
+  <div id="screen-title" class="screen active">
+    <div class="title-container">
+      <h1 class="app-title">⌨️ TypeRush</h1>
+      <p class="app-subtitle">タイピング練習アプリ</p>
+
+      <div class="settings-group">
+        <label class="settings-label">モード</label>
+        <div class="btn-group" id="mode-group">
+          <button class="btn-option active" data-value="sentences">英文</button>
+          <button class="btn-option" data-value="words">単語</button>
+          <button class="btn-option" data-value="japanese">日本語</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">難易度</label>
+        <div class="btn-group" id="difficulty-group">
+          <button class="btn-option active" data-value="easy">Easy</button>
+          <button class="btn-option" data-value="normal">Normal</button>
+          <button class="btn-option" data-value="hard">Hard</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">制限時間</label>
+        <div class="btn-group" id="time-group">
+          <button class="btn-option" data-value="30">30秒</button>
+          <button class="btn-option active" data-value="60">60秒</button>
+          <button class="btn-option" data-value="120">120秒</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">Backspace</label>
+        <div class="btn-group" id="backspace-group">
+          <button class="btn-option active" data-value="on">使用可</button>
+          <button class="btn-option" data-value="off">使用不可</button>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary">START</button>
+
+      <div class="highscore-panel" id="highscore-panel">
+        <h3>ハイスコア</h3>
+        <div id="highscore-content">記録なし</div>
+      </div>
+
+      <button id="btn-dark-toggle" class="btn-icon" title="ダークモード切替">🌙</button>
+    </div>
+  </div>
+
+  <!-- ========== PLAY SCREEN ========== -->
+  <div id="screen-play" class="screen">
+    <div class="play-container">
+      <div class="play-header">
+        <div class="stat-box">
+          <span class="stat-label">残り時間</span>
+          <span class="stat-value" id="timer-display">60</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">WPM</span>
+          <span class="stat-value" id="wpm-live">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">正確性</span>
+          <span class="stat-value" id="acc-live">100%</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ミス</span>
+          <span class="stat-value" id="miss-live">0</span>
+        </div>
+      </div>
+
+      <div class="prompt-area" id="prompt-area">
+        <!-- 問題文がここに表示される -->
+      </div>
+
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="typing-input"
+          class="typing-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="ここに入力してください..."
+        />
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <button id="btn-give-up" class="btn-secondary">終了</button>
+    </div>
+  </div>
+
+  <!-- ========== RESULT SCREEN ========== -->
+  <div id="screen-result" class="screen">
+    <div class="result-container">
+      <h2 class="result-title">結果</h2>
+
+      <div class="result-grid">
+        <div class="result-card">
+          <div class="result-card-label">WPM</div>
+          <div class="result-card-value" id="result-wpm">0</div>
+        </div>
+        <div class="result-card">
+          <div class="result-card-label">正確性</div>
+          <div class="result-card-value" id="result-acc">0%</div>
+        </div>
+        <div class="result-card">
+          <div class="result-card-label">ミス数</div>
+          <div class="result-card-value" id="result-miss">0</div>
+        </div>
+        <div class="result-card">
+          <div class="result-card-label">経過時間</div>
+          <div class="result-card-value" id="result-time">0秒</div>
+        </div>
+        <div class="result-card">
+          <div class="result-card-label">入力文字数</div>
+          <div class="result-card-value" id="result-chars">0</div>
+        </div>
+        <div class="result-card">
+          <div class="result-card-label">完了問題数</div>
+          <div class="result-card-value" id="result-prompts">0</div>
+        </div>
+      </div>
+
+      <div id="new-record-badge" class="new-record hidden">🏆 新記録！</div>
+
+      <div class="result-actions">
+        <button id="btn-retry" class="btn-primary">もう一度</button>
+        <button id="btn-title" class="btn-secondary">タイトルへ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
